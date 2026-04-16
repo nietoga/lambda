@@ -28,6 +28,12 @@ Ensure you have Racket installed:
 sudo apt-get update && sudo apt-get install -y racket
 ```
 
+Install the project dependencies from the repository root:
+
+```bash
+raco pkg install --auto
+```
+
 ## Usage
 
 ### Running the REPL
