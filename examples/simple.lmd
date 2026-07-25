@@ -1,0 +1,7 @@
+ID = \x. x;
+K = \x.\y. x;
+APPLY = \f.\x. f x;
+
+? ID;
+? K ID K;
+? APPLY (\x. x x) ID;

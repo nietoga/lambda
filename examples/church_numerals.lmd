@@ -1,0 +1,40 @@
+I = \x. x;
+ZERO = \f.\x. x;
+SUCC = \n.\f.\x. f (n f x);
+ONE = SUCC ZERO;
+TWO = SUCC ONE;
+THREE = SUCC TWO;
+FOUR = SUCC THREE;
+FIVE = SUCC FOUR;
+SIX = SUCC FIVE;
+
+PLUS = \m.\n.\f.\x. m f (n f x);
+MULT = \m.\n.\f. m (n f);
+
+TRUE = \x.\y. x;
+FALSE = \x.\y. y;
+AND = \x.\y. x y FALSE;
+ISZERO = \n. n (\x. FALSE) TRUE;
+EQ = \m.\n. AND (ISZERO (m PRED n)) (ISZERO (n PRED m));
+
+PAIR = \a.\b.\p. p a b;
+FIRST = \p. p (\x.\y. x);
+SECOND = \p. p (\x.\y. y);
+SHIFT = \p. PAIR (SECOND p) (SUCC (SECOND p));
+PRED = \n. FIRST (n SHIFT (PAIR ZERO ZERO));
+
+Z = \f. (\x. f (\v. x x v)) (\x. f (\v. x x v));
+
+? FIVE;
+? PLUS TWO THREE;
+? EQ (PLUS TWO THREE) FIVE;
+
+? SIX;
+? MULT TWO THREE;
+? EQ (MULT TWO THREE) SIX;
+
+? ISZERO (PRED ONE);
+? PRED THREE;
+? EQ (PRED THREE) TWO;
+
+? Z (\self.\n. ISZERO n (\d. TRUE) (\d. self (PRED n)) I) THREE;

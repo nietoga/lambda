@@ -1,0 +1,31 @@
+I = \x. x;
+ZERO = \f.\x. x;
+SUCC = \n.\f.\x. f (n f x);
+ONE = SUCC ZERO;
+TWO = SUCC ONE;
+THREE = SUCC TWO;
+FOUR = SUCC THREE;
+FIVE = SUCC FOUR;
+SIX = SUCC FIVE;
+
+PLUS = \m.\n.\f.\x. m f (n f x);
+PRED = \n.\f.\x. n (\g.\h. h (g f)) (\u. x) (\u. u);
+SUB = \m.\n. n PRED m;
+
+TRUE = \x.\y. x;
+FALSE = \x.\y. y;
+NOT = \b. b FALSE TRUE;
+ISZERO = \n. n (\x. FALSE) TRUE;
+LT = \m.\n. NOT (ISZERO (SUB n m));
+
+Z = \f. (\x. f (\v. x x v)) (\x. f (\v. x x v));
+
+WHILE_SUM = Z (\self.\sum. (LT sum SIX) (\d. self (PLUS sum (PLUS ONE ONE))) (\d. sum) I);
+
+AND = \x.\y. x y FALSE;
+EQ = \m.\n. AND (ISZERO (SUB m n)) (ISZERO (SUB n m));
+
+? SIX;
+? WHILE_SUM ZERO;
+? EQ (WHILE_SUM ZERO) SIX;
+
